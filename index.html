@@ -69,34 +69,42 @@
       <p>A radar scope of the aircraft around you (25, 50 or 75 miles), coloured by altitude. It tells you
         which way to look when one is close.</p>
       <label class="flip">
-        <input type="checkbox" id="sb-flip"> Upside down: turn the picture and touch round 180&deg;, for a
-        display mounted the other way up
+        <input type="checkbox" data-flip="squawk_box"> Upside down: turn the picture and touch round 180&deg;,
+        for a display mounted the other way up
       </label>
-      <esp-web-install-button id="sb-install" manifest="squawk_box/manifest.json">
+      <esp-web-install-button id="install-squawk_box" manifest="squawk_box/manifest.json">
         <button class="install" slot="activate">Install Squawk Box</button>
         <span slot="unsupported" class="note">Your browser can't do this. Use Chrome or Edge on a computer.</span>
         <span slot="not-allowed" class="note">This page has to be opened over https.</span>
       </esp-web-install-button>
       <div class="ver">Version 2026-11-27</div>
-      <script>
-        // the installer reads its manifest when Install is pressed, so the box just swaps it
-        document.getElementById("sb-flip").addEventListener("change", (e) => {
-          document.getElementById("sb-install").setAttribute(
-            "manifest", e.target.checked ? "squawk_box_flipped/manifest.json" : "squawk_box/manifest.json");
-        });
-      </script>
     </div>
     <div class="card">
       <h3>Squawk Box Maps</h3>
       <p>Everything in Squawk Box, plus a street map behind the scope and a button to hide planes on
         the ground.</p>
-      <esp-web-install-button manifest="squawk_box_maps/manifest.json">
+      <label class="flip">
+        <input type="checkbox" data-flip="squawk_box_maps"> Upside down: turn the picture and touch round
+        180&deg;, for a display mounted the other way up
+      </label>
+      <esp-web-install-button id="install-squawk_box_maps" manifest="squawk_box_maps/manifest.json">
         <button class="install" slot="activate">Install Squawk Box Maps</button>
         <span slot="unsupported" class="note">Your browser can't do this. Use Chrome or Edge on a computer.</span>
         <span slot="not-allowed" class="note">This page has to be opened over https.</span>
       </esp-web-install-button>
-      <div class="ver">Version 2026-11-24</div>
+      <div class="ver">Version 2026-11-27</div>
     </div>
+    <script>
+      // "Upside down" swaps that card's firmware for its _flipped build. The installer reads its
+      // manifest when Install is pressed, so changing the attribute is enough.
+      document.querySelectorAll("input[data-flip]").forEach((box) => {
+        const g = box.dataset.flip;
+        box.addEventListener("change", () => {
+          document.getElementById("install-" + g).setAttribute(
+            "manifest", (box.checked ? g + "_flipped" : g) + "/manifest.json");
+        });
+      });
+    </script>
   </div>
   <label class="muted" style="display:block;margin-top:14px;font-size:.9rem">
     <input type="checkbox" id="all-ports"> Show every serial port (if your display isn't in the list)
